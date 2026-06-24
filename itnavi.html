@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Career Pathfinder - Beginner Thesis Expert System</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts for Apple-like premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Premium Apple UI style enhancements */
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    /* Elegant dashed line style for roadmap flow chart */
+    .flowchart-line {
+      background-image: linear-gradient(to bottom, #4f46e5 50%, rgba(255,255,255,0) 0%);
+      background-position: right;
+      background-size: 2px 10px;
+      background-repeat: repeat-y;
+    }
+
+    .dark .flowchart-line {
+      background-image: linear-gradient(to bottom, #818cf8 50%, rgba(0,0,0,0) 0%);
+    }
+
+    /* Soft transition utility */
+    .smooth-transition {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Micro-interactions */
+    .btn-hover-effect:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-[#FAFAFC] text-[#1D1D1F] dark:bg-[#000000] dark:text-[#F5F5F7] min-h-screen flex flex-col">
+
+  <!-- HEADER BAR -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-black/70 border-b border-slate-200/80 dark:border-zinc-900 smooth-transition">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center space-x-2">
+        <span class="p-2 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-bold text-xs tracking-tight uppercase" id="nav-title-main">IT CAREER NAVIGATION</span>
+          <span class="text-[10px] text-slate-400 dark:text-zinc-500 font-mono" id="nav-title-sub">THESIS DECISION SUPPORT</span>
+        </div>
+      </div>
+
+      <!-- Controls (Lang & Dark Mode) -->
+      <div class="flex items-center space-x-3">
+        
+        <!-- Language Switcher Button Group -->
+        <div class="flex p-0.5 rounded-lg bg-slate-200/60 dark:bg-zinc-900 border border-slate-300/40 dark:border-zinc-800">
+          <button onclick="changeLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-white dark:bg-zinc-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
+            English
+          </button>
+          <button onclick="changeLanguage('mm')" id="lang-btn-mm" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-500 dark:text-zinc-400">
+            မြန်မာ
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle Button -->
+        <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border border-slate-300/20 dark:border-zinc-800 hover:bg-slate-200/50 dark:hover:bg-zinc-800 smooth-transition">
+          <!-- Light Icon -->
+          <svg id="theme-icon-light" class="w-4.5 h-4.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+          </svg>
+          <!-- Dark Icon -->
+          <svg id="theme-icon-dark" class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC CONTENT BOX -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 flex flex-col justify-center" id="main-container">
+    <!-- Dynamic Screens injected here via JS -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto py-8 border-t border-slate-200 dark:border-zinc-900 text-center text-xs text-slate-400 dark:text-zinc-500 smooth-transition">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <p id="footer-text-copyright">© 2026 IT Career Pathfinder • Computer Science & Engineering Thesis Project</p>
+      <p id="footer-text-desc" class="max-w-xl mx-auto leading-relaxed">
+        An interactive decision support system analyzing 40 engineering specialties according to student cognitive attributes, practical experience and recreational hobbies.
+      </p>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC JAVASCRIPT & DATABASE SYSTEM -->
+  <script>
+    // --- APP STATE ---
+    let state = {
+      lang: 'en',
+      theme: 'light',
+      step: 'landing', // 'landing', 'quiz', 'result'
+      currentQIndex: 0,
+      answers: {}, // { [questionId]: optionIndex }
+      topRoles: [], // Array of top 3 calculated matched roles
+      selectedRoleName: null // Role currently chosen for roadmap display
+    };
+
+    // --- TRANSLATIONS DICTIONARY ---
+    const TRANSLATIONS = {
+      en: {
+        navTitleMain: "IT CAREER NAVIGATION",
+        navTitleSub: "THESIS DECISION SUPPORT",
+        footerCopyright: "© 2026 IT Career Pathfinder • Computer Science & Engineering Thesis Project",
+        footerDesc: "An interactive decision support system analyzing 40 engineering specialties according to student cognitive attributes, practical experience and recreational hobbies.",
+        badgeText: "BSc Thesis Project • Interactive Career Expert System",
+        heroTitle: 'Discover Your Perfect <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">IT Engineering Role</span>',
+        heroSubtitle: "No experience needed! This beginner-friendly analyzer uses your daily habits, creative drives, and interests to find your matching path among 40 professional IT Engineering specialties.",
+        beginBtn: "Begin Career Diagnosis",
+        analyzingTitle: "Analyzing 10 Dynamic IT Engineering Domains",
+        qOfText: "Question",
+        completeText: "Complete",
+        backText: "Back",
+        diagnosisDone: "DIAGNOSIS COMPLETE",
+        optimalTitle: "Your Optimal IT Engineering Career Path",
+        optimalSubtitle: "Based on your scoring profile, we selected the top 3 pathways. Click each button below to explore their dynamic training roadmap.",
+        choiceBadges: ["🥇 1st Choice", "🥈 2nd Choice", "🥉 3rd Choice"],
+        selectedRoadmapHeader: "SELECTED ROLE ROADMAP",
+        flowchartHeader: "Sequential Learning Pipeline (Flow Diagram)",
+        demoLabel: "🛠️ PRACTICAL DEMONSTRATION",
+        retakeBtn: "Retake Career Quiz"
+      },
+      mm: {
+        navTitleMain: "IT အသက်မွေးဝမ်းကျောင်း လမ်းညွှန်",
+        navTitleSub: "ဘွဲ့ယူကျမ်းသုတေသန အထောက်အကူပြုစနစ်",
+        footerCopyright: "© 2026 IT Career Pathfinder • ကွန်ပျူတာသိပ္ပံနှင့် အင်ဂျင်နီယာဘွဲ့ သုတေသနကျမ်း",
+        footerDesc: "ကျောင်းသားကျောင်းသူများ၏ ဝါသနာ၊ ကွန်ပျူတာကျွမ်းကျင်မှုနှင့် logic စဉ်းစားပုံများအပေါ် မူတည်၍ အလုပ်အကိုင်ပေါင်း ၄၀ ကို စနစ်တကျဆန်းစစ်ပေးသော ကျမ်းသုတေသနစနစ် ဖြစ်သည်။",
+        badgeText: "သိပ္ပံဘွဲ့ သုတေသနကျမ်း • IT နည်းပညာ အသက်မွေးဝမ်းကျောင်း လမ်းညွှန်စနစ်",
+        heroTitle: 'မိမိနှင့် အကိုက်ညီဆုံး <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">IT လုပ်ငန်းခွင် အခန်းကဏ္ဍကို</span> ရှာဖွေပါ',
+        heroSubtitle: "အတွေ့အကြုံမရှိလည်း ရပါတယ်။ ဤအခြေခံကျောင်းသားသုံးစနစ်သည် သင်၏ နေ့စဉ်အလေ့အကျင့်၊ ဖန်တီးလိုစိတ်နှင့် ဝါသနာများကို အခြေခံ၍ ကဏ္ဍကြီး ၁၀ ခုရှိ IT လုပ်ငန်းခွင် ၄၀ ထဲမှ သင့်အတွက် အသင့်တော်ဆုံးကို တွက်ချက်ပေးပါမည်။",
+        beginBtn: "လုပ်ငန်းခွင် စမ်းသပ်မှု စတင်ရန်",
+        analyzingTitle: "အောက်ပါ IT အသက်မွေးဝမ်းကျောင်း ကဏ္ဍကြီး ၁၀ ခုကို စမ်းသပ်စစ်ဆေးမည်",
+        qOfText: "မေးခွန်း",
+        completeText: "ပြီးစီးမှု",
+        backText: "နောက်သို့",
+        diagnosisDone: "တွက်ချက်စစ်ဆေးမှု ပြီးဆုံးပါပြီ",
+        optimalTitle: "သင့်အတွက် အသင့်တော်ဆုံး IT လုပ်ငန်းခွင် လမ်းကြောင်းများ",
+        optimalSubtitle: "သင်ဖြေဆိုခဲ့သောအချက်များအရ အောက်ပါအလုပ်အကိုင် ၃ ခုသည် သင့်အတွက် အသင့်တော်ဆုံးဖြစ်သည်။ လမ်းညွှန် Roadmap မြင်တွေ့ရန် သက်ဆိုင်ရာ Button ကို နှိပ်ကြည့်ပါ။",
+        choiceBadges: ["🥇 ပထမဆုံးအကြံပြုချက်", "🥈 ဒုတိယအကြံပြုချက်", "🥉 တတိယအကြံပြုချက်"],
+        selectedRoadmapHeader: "ရွေးချယ်ထားသော အလုပ်၏ ROADMAP",
+        flowchartHeader: "သင်ယူရမည့် နည်းပညာအဆင့်ဆင့် လမ်းညွှန်မြေပုံ (Flowchart)",
+        demoLabel: "🛠️ လက်တွေ့စမ်းသပ်လုပ်ဆောင်ရန် ပရောဂျက်",
+        retakeBtn: "စစ်ဆေးမှုအသစ် ပြန်လုပ်ရန်"
+      }
+    };
+
+    // --- 10 CATEGORIES ---
+    const CATEGORIES = {
+      softDev: "Software Development",
+      dataAi: "Data and AI",
+      infraCloud: "Infrastructure and Cloud",
+      cyberSec: "Cybersecurity",
+      qa: "Quality Assurance (QA)",
+      designUx: "Design and User Experience",
+      dbEnt: "Database and Enterprise Systems",
+      mgmtBiz: "Management and Business",
+      support: "Technical Support",
+      emerging: "Emerging Fields"
+    };
+
+    // --- 40 ROLES DATABASE (Complete with Roadmaps & Demos) ---
+    const ROLES_DATA = {
+      "Software Engineer": {
+        category: CATEGORIES.softDev,
+        desc: "Designs, develops, and maintains large-scale software systems and architectures using engineering principles.",
+        myanmarDesc: "စနစ်တကျ ကြီးမားသော Software system များကို engineering နည်းလမ်းများဖြင့် ရေးဆွဲတည်ဆောက်ခြင်း။",
+        skills: ["Algorithms", "System Design", "Clean Code", "OOP"],
+        roadmap: [
+          { level: "Beginner", title: "CS Fundamentals & Python/Java", tech: ["Git", "OOP Concepts", "Data Structures", "Algorithms"], demo: "Build a command-line inventory system using OOP principles." },
+          { level: "Intermediate", title: "Frameworks & Databases", tech: ["Spring Boot", "Django", "SQL", "REST APIs", "Unit Testing"], demo: "Develop a secure REST API with user authentication and database persistence." },
+          { level: "Advanced", title: "System Design & Cloud Dev", tech: ["Docker", "Microservices", "Design Patterns", "CI/CD", "AWS Basics"], demo: "Refactor a monolithic backend into two microservices communicating via event queues." },
+          { level: "Professional", title: "Scalability & Architecture", tech: ["Kubernetes", "Distributed Systems", "Performance Tuning", "System Architecture"], demo: "Design a fault-tolerant system capable of handling 50k requests per second with caching." }
+        ]
+      },
+      "Front-End Developer": {
+        category: CATEGORIES.softDev,
+        desc: "Creates the visual and interactive parts of websites and applications that users interact with directly.",
+        myanmarDesc: "အသုံးပြုသူများ တိုက်ရိုက်မြင်တွေ့အသုံးပြုရမည့် interactive website/application user interface များ ဖန်တီးတည်ဆောက်ခြင်း။",
+        skills: ["HTML/CSS", "JavaScript", "UI Frameworks", "Web Performance"],
+        roadmap: [
+          { level: "Beginner", title: "Web Basics & Styling", tech: ["HTML5", "CSS3", "JavaScript ES6", "Responsive Design", "Git"], demo: "Build a pixel-perfect, responsive landing page using pure CSS Grid and Flexbox." },
+          { level: "Intermediate", title: "Modern SPA Frameworks", tech: ["React", "Vue or Angular", "Tailwind CSS", "State Management", "APIs"], demo: "Develop a rich interactive dashboard displaying live weather data with search and filter." },
+          { level: "Advanced", title: "Performance & DX Optimization", tech: ["Next.js", "TypeScript", "Webpack/Vite", "Testing (Jest)", "Web Vitals"], demo: "Optimize a high-traffic Next.js site to score 95+ on Google Lighthouse Core Web Vitals." },
+          { level: "Professional", title: "Architecture & Scale", tech: ["Micro-frontends", "Design Systems", "PWA", "Edge Computing"], demo: "Deploy an enterprise-grade multi-tenant platform with custom, modular components." }
+        ]
+      },
+      "Back-End Developer": {
+        category: CATEGORIES.softDev,
+        desc: "Builds and maintains the server-side logic, databases, APIs, and background services that power applications.",
+        myanmarDesc: "Application များ၏ server-side logic၊ API၊ database များနှင့် နောက်ကွယ်မှ run နေသော services များကို တည်ဆောက်ခြင်း။",
+        skills: ["APIs", "Databases", "Server Logic", "System Integration"],
+        roadmap: [
+          { level: "Beginner", title: "Server Programming & SQL", tech: ["Node.js/Express", "Python/Django", "PostgreSQL", "REST API Basics", "Git"], demo: "Build a fully operational backend API for an e-commerce catalog with pagination." },
+          { level: "Intermediate", title: "Security & Intermediate Data", tech: ["JWT/OAuth", "Redis Caching", "ORM/ODM", "Docker", "NoSQL (MongoDB)"], demo: "Implement rate-limiting, JWT session tokens, and automated test suites for security checks." },
+          { level: "Advanced", title: "Message Queues & Microservices", tech: ["gRPC", "RabbitMQ / Kafka", "GraphQL", "AWS Lambda", "CI/CD Pipelines"], demo: "Design an asynchronous event-driven video transcoding pipeline using S3 notifications and queue tasks." },
+          { level: "Professional", title: "Distributed Architecture", tech: ["System Architectures", "High Availability", "Database Sharding", "Kubernetes"], demo: "Configure multi-region deployments with low-latency synchronized active-active databases." }
+        ]
+      },
+      "Full-Stack Developer": {
+        category: CATEGORIES.softDev,
+        desc: "Proficient in both front-end visual creation and back-end database / server logic integration.",
+        myanmarDesc: "Front-end အလှအပပိုင်းရော Back-end database/server system ပိုင်းကိုပါ ကျွမ်းကျင်စွာ တွဲဖက်တည်ဆောက်ခြင်း။",
+        skills: ["React/Next", "Node.js", "Databases", "Full Deployment"],
+        roadmap: [
+          { level: "Beginner", title: "Full HTML/CSS/JS & Basics Backend", tech: ["HTML & CSS", "JavaScript", "Node.js", "Express", "SQLite"], demo: "Build a complete personal blog app with CRUD functionalities using MVC architecture." },
+          { level: "Intermediate", title: "MERN/PERN Stack development", tech: ["React", "TypeScript", "PostgreSQL/MongoDB", "JWT Auth", "Docker Basics"], demo: "Build and containerize a collaborative real-time Kanban board using WebSockets." },
+          { level: "Advanced", title: "Production Deployment & Serverless", tech: ["Next.js", "GraphQL", "CI/CD (GitHub Actions)", "AWS/Vercel Deployments", "Redis"], demo: "Deploy a SaaS starter kit with Stripe payment integration, background workers, and email notifications." },
+          { level: "Professional", title: "SaaS Scale & Infrastructure", tech: ["Kubernetes", "System Design", "Microservices", "Telemetry", "Cost Optimization"], demo: "Architect and launch a multi-region highly available platform supporting active live chat dashboards." }
+        ]
+      },
+      "Mobile App Developer": {
+        category: CATEGORIES.softDev,
+        desc: "Specializes in building intuitive mobile applications for Android and iOS systems.",
+        myanmarDesc: "Android နှင့် iOS ဖုန်းများအတွက် အလွယ်တကူ သုံးစွဲနိုင်သော application များ ရေးဆွဲတည်ဆောက်ခြင်း။",
+        skills: ["Flutter", "React Native", "Swift/Kotlin", "Mobile UI Patterns"],
+        roadmap: [
+          { level: "Beginner", title: "Mobile Framework Basics", tech: ["Dart / Flutter", "JavaScript / React Native", "Mobile UI Guidelines", "Git"], demo: "Create a standard multi-screen To-Do application with local storage persistence." },
+          { level: "Intermediate", title: "Native Features & API Integration", tech: ["State Management (Bloc/Redux)", "REST API consumption", "SQLite/Hive", "Camera & GPS APIs"], demo: "Build an active tracking running app that utilizes smartphone GPS and charts performance." },
+          { level: "Advanced", title: "Native Modules & App Stores", tech: ["Swift / Kotlin Basics", "Native Bridging", "CI/CD for App Stores", "Push Notifications", "App Store Connect / Play Console"], demo: "Implement push notifications and offline sync mechanics for an offline-first mobile ERP client." },
+          { level: "Professional", title: "Advanced Mobile Architecture", tech: ["Clean Architecture", "App Performance Optimization", "Modular Apps", "Multiplatform Dev"], demo: "Optimize app start-up time and frame rates (reaching consistent 60fps) for complex animations." }
+        ]
+      },
+      "Game Developer": {
+        category: CATEGORIES.softDev,
+        desc: "Combines creative programming and math to develop games across desktop, console, and mobile platforms.",
+        myanmarDesc: "ဂိမ်းများ ဖန်တီးရန် သင်္ချာနှင့် code ရေးသားမှုများကို ပေါင်းစပ်ပြီး 3D/2D visual များ တည်ဆောက်ခြင်း။",
+        skills: ["C#", "Unity / Unreal", "Physics & Math", "Shader Coding"],
+        roadmap: [
+          { level: "Beginner", title: "Game Engine Foundations & Math", tech: ["Unity Game Engine", "C# Basics", "2D Physics", "Vector Math"], demo: "Develop a complete 2D retro platformer game with enemies, collectibles, and high scores." },
+          { level: "Intermediate", title: "3D Game Systems & Shaders", tech: ["3D Modeling Basics", "Unreal Engine (C++)", "Shaders", "Raycasting", "Particle Systems"], demo: "Build a first-person puzzle game featuring realistic physics interactions and custom light shaders." },
+          { level: "Advanced", title: "Multiplayer & Performance", tech: ["Network Programming", "Mirror / Photon Net", "AI Navigation Mesh", "Mobile Optimization"], demo: "Program a real-time multiplayer arena game with lag-compensation algorithms and lobbies." },
+          { level: "Professional", title: "AAA Quality & Custom Engines", tech: ["Custom Game Engine Dev", "DirectX/Vulkan", "VR Integrations", "Advanced Game AI"], demo: "Design and optimize a procedurally generated persistent universe with millions of visual objects." }
+        ]
+      },
+
+      "Data Analyst": {
+        category: CATEGORIES.dataAi,
+        desc: "Examines visual raw data to extract trends and create actionable dashboards for decision makers.",
+        myanmarDesc: "ကုမ္ပဏီလုပ်ငန်းများအတွက် အသုံးဝင်သော အချက်အလက်များရရှိရန် raw data များကို စစ်ဆေးသုံးသပ်ပြသခြင်း။",
+        skills: ["SQL", "Excel", "Tableau / PowerBI", "Data Storytelling"],
+        roadmap: [
+          { level: "Beginner", title: "Data Wrangling & Excel", tech: ["Advanced Excel", "SQL Queries", "Statistics Foundations", "Git"], demo: "Analyze a retail shop dataset to identify product sale trends over the last 5 years." },
+          { level: "Intermediate", title: "Visualizations & BI Tools", tech: ["Tableau", "PowerBI", "Python (Pandas/Matplotlib)", "ETL Basics"], demo: "Build a live executive dashboard featuring real-time financial metrics and interactive maps." },
+          
